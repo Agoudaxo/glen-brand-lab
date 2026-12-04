@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" dir="ltr" data-title-zh="GLEN，品牌实验室——想象，经得起检验。" data-desc-zh="GLEN 是一家品牌实验室。我们把品牌当作系统来搭，在正式投入发布之前，先交给真实买家检验。" data-title-ar="GLEN، مختبر العلامات — الخيال، بعد الاختبار." data-desc-ar="GLEN مختبر علامات. نبني العلامات كأنظمة ونختبرها مع مشترين حقيقيين قبل أن تدفع للانطلاق.">
+<html lang="en" dir="ltr" data-title-zh="GLEN，品牌实验室——想象，经得起检验。" data-desc-zh="GLEN 是一家品牌实验室。我们把品牌当作系统来搭，在正式投入发布之前，先交给真实买家检验。">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600&family=Noto+Sans+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;600&display=swap">
 <meta property="og:type" content="website">
 <meta property="og:title" content="GLEN, the brand lab — Imagination, tested.">
 <meta property="og:description" content="We build brands as systems and test them with real buyers before you pay to launch.">
@@ -788,30 +788,8 @@ mark{background:none; color:inherit}
 .lang button:hover{background:var(--ink); color:var(--paper)}
 .lang button:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
 
-/* ─── arabic ──────────────────────────────────────────────────────────── */
-html[dir="rtl"]{
-  --sans:'IBM Plex Sans Arabic','Plex Arabic','Arimo',sans-serif;
-  --mono:'IBM Plex Sans Arabic','Plex Mono',ui-monospace,monospace;
-}
-html[dir="rtl"] body{letter-spacing:0}
-html[dir="rtl"] h1,html[dir="rtl"] h2,html[dir="rtl"] h3,html[dir="rtl"] .big,
-html[dir="rtl"] .hero__h,html[dir="rtl"] .note__h{letter-spacing:0}
-html[dir="rtl"] .nav{margin-left:0; margin-right:auto}
-html[dir="rtl"] .head__cta{margin-left:0; margin-right:12px}
-html[dir="rtl"] .lang{margin-left:0; margin-right:10px}
-html[dir="rtl"] .skip{left:auto; right:-9999px}
-html[dir="rtl"] .skip:focus{left:auto; right:16px}
-html[dir="rtl"] .offer--rec .tag{right:auto; left:-1px}
-html[dir="rtl"] .form__done{text-align:right}
-html[dir="rtl"] .foot__nav{margin-left:0; margin-right:auto}
-html[dir="rtl"] .foot__mark{margin-left:0; margin-right:auto}
-html[dir="rtl"] .audit__list li{padding-left:0; padding-right:22px}
-html[dir="rtl"] .audit__list li::before{left:auto; right:0}
-html[dir="rtl"] .hero__panel{order:-1}
-html[dir="rtl"] .i18n{unicode-bidi:plaintext}
 @media (max-width:860px){
   .lang{height:44px; margin-left:8px}
-  html[dir="rtl"] .lang{margin-left:0; margin-right:8px}
 }
 
 /* ─── chinese ─────────────────────────────────────────────────────────── */
@@ -823,15 +801,50 @@ html[lang^="zh"] body{letter-spacing:0}
 html[lang^="zh"] h1,html[lang^="zh"] h2,html[lang^="zh"] h3,html[lang^="zh"] .big,
 html[lang^="zh"] .hero__h,html[lang^="zh"] .note__h,
 html[lang^="zh"] .index,html[lang^="zh"] .prog__cap,html[lang^="zh"] .btn{letter-spacing:0}
-html[dir="rtl"] .lang button{border-left:0; border-right:1px solid var(--ink)}
-html[dir="rtl"] .lang button:first-child{border-right:0}
 
-html[dir="rtl"] .hero__h{font-size:clamp(32px,4.6vw,66px)}
+/* ─── polish: hover and motion ──────────────────────────── */
+html{scroll-behavior:smooth}
 
-html[dir="rtl"] .prog__bar{flex-direction:row-reverse}
-html[dir="rtl"] .prog__step b{align-self:flex-start}
+.card,.offer,.note,.step,.vote__opt{
+  transition:transform .22s var(--ease), background .22s var(--ease),
+             border-color .22s var(--ease), color .22s var(--ease);
+}
+.btn{transition:background .18s var(--ease), color .18s var(--ease),
+     border-color .18s var(--ease), transform .18s var(--ease)}
+.link{transition:background .15s var(--ease), transform .15s var(--ease)}
+.lang button{transition:background .16s var(--ease), color .16s var(--ease)}
+.field__input{transition:box-shadow .16s var(--ease), border-color .16s var(--ease)}
+.foot__nav a{transition:color .15s var(--ease), background .15s var(--ease), transform .15s var(--ease)}
+
+@media (hover:hover) and (pointer:fine){
+  .card:hover,.offer:hover,.note:hover{transform:translateY(-4px)}
+  .step:hover{transform:translateY(-2px)}
+  .vote__opt:hover{transform:translateY(-2px)}
+  .btn:hover{transform:translateY(-1px)}
+  .link:hover{transform:translateX(2px)}
+}
+
+/* hero entrance, once */
+@keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+.hero .index{animation:rise .55s var(--ease) both}
+.hero .hero__h{animation:rise .7s var(--ease) .07s both}
+.hero .lede{animation:rise .7s var(--ease) .15s both}
+.hero .btnrow{animation:rise .7s var(--ease) .23s both}
+.hero .hero__panel{animation:rise .9s var(--ease) .1s both}
+
+/* sections rise in as they enter the viewport (class added only when JS runs) */
+.js-reveal .sect{opacity:0; transform:translateY(16px)}
+.js-reveal .sect.is-in{animation:rise .6s var(--ease) forwards}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js-reveal .sect{opacity:1; transform:none; transition:none}
+  .hero .index,.hero .hero__h,.hero .lede,.hero .btnrow,.hero .hero__panel{animation:none}
+  .card:hover,.offer:hover,.note:hover,.step:hover,.vote__opt:hover,.btn:hover,.link:hover{transform:none}
+}
 
 </style>
+<script>if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){document.documentElement.classList.add('js-reveal');}</script>
 </head>
 <body>
 
@@ -887,43 +900,43 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
   </symbol>
 </svg>
 
-<a class="skip" href="#main"><span class="i18n" data-zh="跳到正文" data-ar="تخطَّ إلى المحتوى">Skip to content</span></a>
+<a class="skip" href="#main"><span class="i18n" data-zh="跳到正文">Skip to content</span></a>
 
 <!-- ─── head ─────────────────────────────────────────────────────────────── -->
 <header class="head" id="head">
   <div class="wrap head__in">
-    <a class="lockup" href="#top" aria-label="GLEN, the brand lab — home" data-ar-aria="GLEN، مختبر العلامات — الرئيسية" data-zh-aria="GLEN，品牌实验室 — 首页">
+    <a class="lockup" href="#top" aria-label="GLEN, the brand lab — home" data-zh-aria="GLEN，品牌实验室 — 首页">
       <svg class="lockup__mark" aria-hidden="true"><use href="#mark"/></svg>
       <img class="lockup__word" src="data:image/png;base64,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" alt="GLEN" width="1145" height="215">
     </a>
 
-    <nav class="nav" aria-label="Primary" data-ar-aria="التنقل الرئيسي" data-zh-aria="主导航">
-      <a class="nav__link" href="#method"><span class="i18n" data-zh="方法" data-ar="المنهج">Method</span></a>
-      <a class="nav__link" href="#work"><span class="i18n" data-zh="作品" data-ar="أعمالنا">Work</span></a>
-      <a class="nav__link" href="#offers"><span class="i18n" data-zh="方案" data-ar="العروض">Offers</span></a>
-      <a class="nav__link" href="#notes"><span class="i18n" data-zh="实验室笔记" data-ar="ملاحظات المختبر">Lab notes</span></a>
-      <a class="nav__link" href="#about"><span class="i18n" data-zh="关于" data-ar="من نحن">About</span></a>
+    <nav class="nav" aria-label="Primary" data-zh-aria="主导航">
+      <a class="nav__link" href="#method"><span class="i18n" data-zh="方法">Method</span></a>
+      <a class="nav__link" href="#work"><span class="i18n" data-zh="作品">Work</span></a>
+      <a class="nav__link" href="#offers"><span class="i18n" data-zh="方案">Offers</span></a>
+      <a class="nav__link" href="#notes"><span class="i18n" data-zh="实验室笔记">Lab notes</span></a>
+      <a class="nav__link" href="#about"><span class="i18n" data-zh="关于">About</span></a>
     </nav>
 
-    <div class="lang" id="lang" role="group" aria-label="Language" data-ar-aria="اللغة" data-zh-aria="语言"><button type="button" data-set="ar" aria-pressed="false">AR</button><button type="button" data-set="en" aria-pressed="true" class="is-on">EN</button><button type="button" data-set="zh" aria-pressed="false">ZH</button></div>
-    <a class="btn btn--pri head__cta" href="#contact"><span class="i18n" data-zh="预约差距诊断" data-ar="احجز تدقيق الفجوة">Book a gap audit</span></a>
+    <div class="lang" id="lang" role="group" aria-label="Language" data-zh-aria="语言"><button type="button" data-set="en" aria-pressed="true" class="is-on">EN</button><button type="button" data-set="zh" aria-pressed="false">ZH</button></div>
+    <a class="btn btn--pri head__cta" href="#contact"><span class="i18n" data-zh="预约差距诊断">Book a gap audit</span></a>
 
-    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu" data-ar-aria="افتح القائمة" data-zh-aria="打开菜单">
+    <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Open menu" data-zh-aria="打开菜单">
       <span></span><span></span><span></span>
     </button>
   </div>
 </header>
 
 <div class="mnav" id="mnav" hidden>
-  <nav class="mnav__nav" aria-label="Menu" data-ar-aria="القائمة" data-zh-aria="菜单">
-    <a href="#method"><span class="i18n" data-zh="方法" data-ar="المنهج">Method</span></a>
-    <a href="#work"><span class="i18n" data-zh="作品" data-ar="أعمالنا">Work</span></a>
-    <a href="#offers"><span class="i18n" data-zh="方案" data-ar="العروض">Offers</span></a>
-    <a href="#notes"><span class="i18n" data-zh="实验室笔记" data-ar="ملاحظات المختبر">Lab notes</span></a>
-    <a href="#about"><span class="i18n" data-zh="关于" data-ar="من نحن">About</span></a>
-    <a href="#contact"><span class="i18n" data-zh="联系" data-ar="تواصل">Contact</span></a>
+  <nav class="mnav__nav" aria-label="Menu" data-zh-aria="菜单">
+    <a href="#method"><span class="i18n" data-zh="方法">Method</span></a>
+    <a href="#work"><span class="i18n" data-zh="作品">Work</span></a>
+    <a href="#offers"><span class="i18n" data-zh="方案">Offers</span></a>
+    <a href="#notes"><span class="i18n" data-zh="实验室笔记">Lab notes</span></a>
+    <a href="#about"><span class="i18n" data-zh="关于">About</span></a>
+    <a href="#contact"><span class="i18n" data-zh="联系">Contact</span></a>
   </nav>
-  <a class="btn btn--pri mnav__cta" href="#contact"><span class="i18n" data-zh="预约差距诊断" data-ar="احجز تدقيق الفجوة">Book a gap audit</span></a>
+  <a class="btn btn--pri mnav__cta" href="#contact"><span class="i18n" data-zh="预约差距诊断">Book a gap audit</span></a>
   <div class="zip" aria-hidden="true"></div>
 </div>
 
@@ -932,12 +945,12 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
   <!-- ─── 01 hero ────────────────────────────────────────────────────────── -->
   <section class="hero" id="top">
     <div class="hero__text">
-      <p class="index"><span class="i18n" data-zh="01 / 品牌实验室" data-ar="01 / مختبر العلامات">01 / Brand lab</span></p>
-      <h1 class="hero__h"><span class="i18n" data-zh="想象，" data-ar="الخيال،">Imagination,</span><br><span class="i18n" data-zh="经得起检验。" data-ar="بعد الاختبار.">tested.</span></h1>
-      <p class="lede"><span class="i18n" data-zh="我们把品牌当作系统来搭，在正式投入发布之前，先交给真实买家检验。" data-ar="نبني العلامات كأنظمة، ثم نختبرها مع مشترين حقيقيين قبل أن تدفع للانطلاق.">We build brands as systems and test them with real buyers before you pay to launch.</span></p>
+      <p class="index"><span class="i18n" data-zh="01 / 品牌实验室">01 / Brand lab</span></p>
+      <h1 class="hero__h"><span class="i18n" data-zh="想象，">Imagination,</span><br><span class="i18n" data-zh="经得起检验。">tested.</span></h1>
+      <p class="lede"><span class="i18n" data-zh="我们把品牌当作系统来搭，在正式投入发布之前，先交给真实买家检验。">We build brands as systems and test them with real buyers before you pay to launch.</span></p>
       <div class="btnrow">
-        <a class="btn btn--pri" href="#contact"><span class="i18n" data-zh="预约差距诊断" data-ar="احجز تدقيق الفجوة">Book a gap audit</span></a>
-        <a class="btn btn--sec" href="#method"><span class="i18n" data-zh="了解方法" data-ar="شاهد المنهج">See the method</span></a>
+        <a class="btn btn--pri" href="#contact"><span class="i18n" data-zh="预约差距诊断">Book a gap audit</span></a>
+        <a class="btn btn--sec" href="#method"><span class="i18n" data-zh="了解方法">See the method</span></a>
       </div>
     </div>
     <div class="hero__panel">
@@ -950,19 +963,19 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
   <section class="sect gap" id="gap">
     <div class="wrap">
       <div class="gap__head">
-        <h2 class="index"><span class="i18n" data-zh="02 / 差距" data-ar="02 / الفجوة">02 / The gap</span></h2>
+        <h2 class="index"><span class="i18n" data-zh="02 / 差距">02 / The gap</span></h2>
         <div>
-          <p class="big"><span class="i18n" data-zh="你是谁，以及市场认为你是谁。" data-ar="ما أنت عليه، وما يظنه سوقك عنك.">What you are, and what your market believes you are.</span></p>
-          <p class="body"><span class="i18n" data-zh="有两件事并不重合：你已建成的品牌，和买家脑中已有的那个品牌。我们先把这段距离量出来，再谈设计。" data-ar="ثمّة شيئان يفترقان: العلامة التي بنيتها، والعلامة التي يحملها مشتروك في رؤوسهم. نقيس المسافة بينهما قبل أن يصمّم أحد شيئًا.">Two things sit apart: the brand you have built and the one your buyers already carry in their heads. We measure the distance before anyone designs anything.</span></p>
-          <a class="link" href="#method"><span class="i18n" data-zh="阅读完整方法" data-ar="اقرأ المنهج كاملًا">Read the full method</span></a>
+          <p class="big"><span class="i18n" data-zh="你是谁，以及市场认为你是谁。">What you are, and what your market believes you are.</span></p>
+          <p class="body"><span class="i18n" data-zh="有两件事并不重合：你已建成的品牌，和买家脑中已有的那个品牌。我们先把这段距离量出来，再谈设计。">Two things sit apart: the brand you have built and the one your buyers already carry in their heads. We measure the distance before anyone designs anything.</span></p>
+          <a class="link" href="#method"><span class="i18n" data-zh="阅读完整方法">Read the full method</span></a>
         </div>
       </div>
 
       <figure class="lens">
         <svg class="lens__svg" aria-hidden="true"><use href="#lens"/></svg>
         <blockquote class="lens__quote">
-          <span class="lens__tag"><span class="i18n" data-zh="洞察 03 / 地图" data-ar="رؤية 03 / الخريطة">Insight 03 / Map</span></span>
-          <p><span class="i18n" data-zh="人们信人，不信标志。" data-ar="الناس يثقون في الناس، لا في الشعارات.">Trust people, not logos.</span></p>
+          <span class="lens__tag"><span class="i18n" data-zh="洞察 03 / 地图">Insight 03 / Map</span></span>
+          <p><span class="i18n" data-zh="人们信人，不信标志。">Trust people, not logos.</span></p>
         </blockquote>
       </figure>
     </div>
@@ -971,7 +984,7 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
   <!-- ─── 03 the method ──────────────────────────────────────────────────── -->
   <section class="sect method" id="method">
     <div class="wrap">
-      <h2 class="index"><span class="i18n" data-zh="03 / 方法" data-ar="03 / المنهج">03 / The method</span></h2>
+      <h2 class="index"><span class="i18n" data-zh="03 / 方法">03 / The method</span></h2>
 
       <div class="prog" aria-hidden="true">
         <div class="prog__bar">
@@ -980,31 +993,31 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
           <div class="prog__step" data-step="2"><i></i><b></b><i></i></div>
           <div class="prog__step" data-step="3"><i></i><b></b><i></i></div>
         </div>
-        <p class="prog__cap"><span class="i18n" data-zh="你的差距诊断 /" data-ar="تدقيق فجوتك /">Your gap audit /</span> <span id="progStep"><span class="i18n" data-zh="第 1 步，共 4 步" data-ar="الخطوة 1 من 4">step 1 of 4</span></span></p>
+        <p class="prog__cap"><span class="i18n" data-zh="你的差距诊断 /">Your gap audit /</span> <span id="progStep"><span class="i18n" data-zh="第 1 步，共 4 步">step 1 of 4</span></span></p>
       </div>
 
       <ol class="steps">
         <li class="step reveal" tabindex="0" data-step="0">
-          <h3><span class="i18n" data-zh="测绘" data-ar="الخريطة">Map</span></h3><p><span class="i18n" data-zh="差距已量出" data-ar="الفجوة مقيسة">gap measured</span></p>
+          <h3><span class="i18n" data-zh="测绘">Map</span></h3><p><span class="i18n" data-zh="差距已量出">gap measured</span></p>
         </li>
         <li class="step reveal" tabindex="0" data-step="1">
-          <h3><span class="i18n" data-zh="搭建" data-ar="البناء">Build</span></h3><p><span class="i18n" data-zh="路径已搭好" data-ar="المسارات مبنية">routes built</span></p>
+          <h3><span class="i18n" data-zh="搭建">Build</span></h3><p><span class="i18n" data-zh="路径已搭好">routes built</span></p>
         </li>
         <li class="step step--ink reveal" tabindex="0" data-step="2">
-          <h3><span class="i18n" data-zh="检验" data-ar="الاختبار">Test</span></h3><p><span class="i18n" data-zh="真实买家打分" data-ar="مشترون حقيقيون يقيّمون">real buyers score</span></p>
+          <h3><span class="i18n" data-zh="检验">Test</span></h3><p><span class="i18n" data-zh="真实买家打分">real buyers score</span></p>
         </li>
         <li class="step reveal" tabindex="0" data-step="3">
-          <h3><span class="i18n" data-zh="迭代" data-ar="التطوير">Evolve</span></h3><p><span class="i18n" data-zh="上线，再检验" data-ar="إطلاق، ثم اختبار جديد">roll out, re-test</span></p>
+          <h3><span class="i18n" data-zh="迭代">Evolve</span></h3><p><span class="i18n" data-zh="上线，再检验">roll out, re-test</span></p>
         </li>
       </ol>
-      <p class="method__note"><span class="i18n" data-zh="每条路径在上线前检验一次，上线后再检验一次。" data-ar="كل مسار يُختبر قبل الإطلاق، ويُختبر مرة أخرى بعده.">Every route is tested before rollout, and tested again after.</span></p>
+      <p class="method__note"><span class="i18n" data-zh="每条路径在上线前检验一次，上线后再检验一次。">Every route is tested before rollout, and tested again after.</span></p>
     </div>
   </section>
 
   <!-- ─── 04 proof ───────────────────────────────────────────────────────── -->
   <section class="sect proof" id="work">
     <div class="wrap">
-      <h2 class="index"><span class="i18n" data-zh="04 / 实证" data-ar="04 / الدليل">04 / Proof</span></h2>
+      <h2 class="index"><span class="i18n" data-zh="04 / 实证">04 / Proof</span></h2>
       <div class="cards">
 
         <a class="card reveal" href="#notes">
@@ -1013,10 +1026,10 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
             <svg class="card__motif" aria-hidden="true"><use href="#lens"/></svg>
           </div>
           <div class="card__body">
-            <span class="tag"><span class="i18n" data-zh="实验报告 003" data-ar="تقرير المختبر 003">Lab report 003</span></span>
-            <h3><span class="i18n" data-zh="信任差距" data-ar="فجوة الثقة">The trust gap</span></h3>
-            <p class="card__meta"><span class="i18n" data-zh="一家金融科技公司，6 周。" data-ar="شركة تقنية مالية، 6 أسابيع.">A fintech, 6 weeks.</span></p>
-            <p class="card__result"><mark class="signal">+18</mark> <span class="i18n" data-zh="回忆度得分" data-ar="نقطة في التذكّر">points of recall</span></p>
+            <span class="tag"><span class="i18n" data-zh="实验报告 003">Lab report 003</span></span>
+            <h3><span class="i18n" data-zh="信任差距">The trust gap</span></h3>
+            <p class="card__meta"><span class="i18n" data-zh="一家金融科技公司，6 周。">A fintech, 6 weeks.</span></p>
+            <p class="card__result"><mark class="signal">+18</mark> <span class="i18n" data-zh="回忆度得分">points of recall</span></p>
           </div>
         </a>
 
@@ -1026,10 +1039,10 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
             <svg class="card__motif card__motif--wide" aria-hidden="true"><use href="#path"/></svg>
           </div>
           <div class="card__body">
-            <span class="tag"><span class="i18n" data-zh="实验报告 002" data-ar="تقرير المختبر 002">Lab report 002</span></span>
-            <h3><span class="i18n" data-zh="选择路径" data-ar="اختيار المسار">Choosing a route</span></h3>
-            <p class="card__meta"><span class="i18n" data-zh="一家零售商，4 周。" data-ar="سلسلة تجزئة، 4 أسابيع.">A retailer, 4 weeks.</span></p>
-            <p class="card__result"><span class="i18n" data-zh="3 条路径，1 条胜出" data-ar="3 مسارات، ومسار واحد فائز">3 routes, 1 winner</span></p>
+            <span class="tag"><span class="i18n" data-zh="实验报告 002">Lab report 002</span></span>
+            <h3><span class="i18n" data-zh="选择路径">Choosing a route</span></h3>
+            <p class="card__meta"><span class="i18n" data-zh="一家零售商，4 周。">A retailer, 4 weeks.</span></p>
+            <p class="card__result"><span class="i18n" data-zh="3 条路径，1 条胜出">3 routes, 1 winner</span></p>
           </div>
         </a>
 
@@ -1039,10 +1052,10 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
             <div class="card__weave" data-weave="GLEN-001"></div>
           </div>
           <div class="card__body">
-            <span class="tag"><span class="i18n" data-zh="实验报告 001" data-ar="تقرير المختبر 001">Lab report 001</span></span>
-            <h3><span class="i18n" data-zh="我们自己的品牌" data-ar="علامتنا نحن">Our own brand</span></h3>
-            <p class="card__meta"><span class="i18n" data-zh="GLEN，8 周。" data-ar="GLEN، 8 أسابيع.">GLEN, 8 weeks.</span></p>
-            <p class="card__result"><span class="i18n" data-zh="我们检验了自己的品牌" data-ar="اختبرنا علامتنا بأنفسنا">We tested our own brand</span></p>
+            <span class="tag"><span class="i18n" data-zh="实验报告 001">Lab report 001</span></span>
+            <h3><span class="i18n" data-zh="我们自己的品牌">Our own brand</span></h3>
+            <p class="card__meta"><span class="i18n" data-zh="GLEN，8 周。">GLEN, 8 weeks.</span></p>
+            <p class="card__result"><span class="i18n" data-zh="我们检验了自己的品牌">We tested our own brand</span></p>
           </div>
         </a>
 
@@ -1053,33 +1066,33 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
   <!-- ─── 05 offers ──────────────────────────────────────────────────────── -->
   <section class="sect offers" id="offers">
     <div class="wrap">
-      <h2 class="index"><span class="i18n" data-zh="05 / 方案" data-ar="05 / الخيارات">05 / The options</span></h2>
+      <h2 class="index"><span class="i18n" data-zh="05 / 方案">05 / The options</span></h2>
       <div class="offers__grid">
 
         <article class="offer reveal">
-          <h3><span class="i18n" data-zh="品牌冲刺" data-ar="بناء العلامة السريع">Brand sprint</span></h3>
-          <p class="offer__lead"><span class="i18n" data-zh="一条路径，从测绘到落地。" data-ar="مسار واحد، مرسوم ومبني.">One route, mapped and built.</span></p>
-          <p class="offer__body"><span class="i18n" data-zh="适合需要尽快定下来的团队。走完方法里的一条路径，全部记录在案，可直接交接。" data-ar="للفرق التي تحتاج قرارًا سريعًا. مسار واحد عبر المنهج، موثّق وجاهز للتسليم.">For teams that need a decision fast. One route through the method, documented and ready to hand over.</span></p>
-          <p class="offer__meta"><span class="i18n" data-zh="四周" data-ar="أربعة أسابيع">Four weeks</span></p>
+          <h3><span class="i18n" data-zh="品牌冲刺">Brand sprint</span></h3>
+          <p class="offer__lead"><span class="i18n" data-zh="一条路径，从测绘到落地。">One route, mapped and built.</span></p>
+          <p class="offer__body"><span class="i18n" data-zh="适合需要尽快定下来的团队。走完方法里的一条路径，全部记录在案，可直接交接。">For teams that need a decision fast. One route through the method, documented and ready to hand over.</span></p>
+          <p class="offer__meta"><span class="i18n" data-zh="四周">Four weeks</span></p>
         </article>
 
         <article class="offer offer--rec reveal">
-          <span class="tag tag--signal"><span class="i18n" data-zh="推荐" data-ar="موصى به">Recommended</span></span>
-          <h3><span class="i18n" data-zh="品牌系统" data-ar="نظام العلامة">Brand system</span></h3>
-          <p class="offer__lead"><span class="i18n" data-zh="三条路径，逐一检验，合成一套系统。" data-ar="ثلاثة مسارات مختبرة، ونظام واحد.">Three routes, tested, one system.</span></p>
-          <p class="offer__body"><span class="i18n" data-zh="完整方法：量出差距，搭出三条路径，由真实买家打分，最后上线一套系统。" data-ar="المنهج كاملًا: الفجوة مقيسة، وثلاثة مسارات مبنية، ومشترون حقيقيون يقيّمونها، ثم نظام واحد يُعتمد.">The full method: the gap measured, three routes built, real buyers scoring them, one system rolled out.</span></p>
-          <p class="offer__meta"><span class="i18n" data-zh="六周" data-ar="ستة أسابيع">Six weeks</span></p>
+          <span class="tag tag--signal"><span class="i18n" data-zh="推荐">Recommended</span></span>
+          <h3><span class="i18n" data-zh="品牌系统">Brand system</span></h3>
+          <p class="offer__lead"><span class="i18n" data-zh="三条路径，逐一检验，合成一套系统。">Three routes, tested, one system.</span></p>
+          <p class="offer__body"><span class="i18n" data-zh="完整方法：量出差距，搭出三条路径，由真实买家打分，最后上线一套系统。">The full method: the gap measured, three routes built, real buyers scoring them, one system rolled out.</span></p>
+          <p class="offer__meta"><span class="i18n" data-zh="六周">Six weeks</span></p>
         </article>
 
         <article class="offer reveal">
-          <h3><span class="i18n" data-zh="系统 + 迭代" data-ar="نظام وتطوير">System + evolve</span></h3>
-          <p class="offer__lead"><span class="i18n" data-zh="系统每季度重新检验一次。" data-ar="النظام، يُختبر من جديد كل ربع سنة.">The system, re-tested every quarter.</span></p>
-          <p class="offer__body"><span class="i18n" data-zh="适合一直在动的品牌。我们维护这套系统，检验每一个新的接触点，并告诉你哪里变了。" data-ar="للعلامات التي لا تتوقف. نحتفظ بالنظام، ونختبر كل نقطة تواصل جديدة ونخبرك بما تغيّر.">For brands that keep moving. We hold the system, test each new touchpoint and report what changed.</span></p>
-          <p class="offer__meta"><span class="i18n" data-zh="长期" data-ar="مستمر">Ongoing</span></p>
+          <h3><span class="i18n" data-zh="系统 + 迭代">System + evolve</span></h3>
+          <p class="offer__lead"><span class="i18n" data-zh="系统每季度重新检验一次。">The system, re-tested every quarter.</span></p>
+          <p class="offer__body"><span class="i18n" data-zh="适合一直在动的品牌。我们维护这套系统，检验每一个新的接触点，并告诉你哪里变了。">For brands that keep moving. We hold the system, test each new touchpoint and report what changed.</span></p>
+          <p class="offer__meta"><span class="i18n" data-zh="长期">Ongoing</span></p>
         </article>
 
       </div>
-      <p class="offers__note"><span class="i18n" data-zh="范围与费用在差距诊断之后、方案里确定。" data-ar="يُحدَّد النطاق والسعر في العرض، بعد تدقيق الفجوة.">Scope and fee are set in the proposal, after the gap audit.</span></p>
+      <p class="offers__note"><span class="i18n" data-zh="范围与费用在差距诊断之后、方案里确定。">Scope and fee are set in the proposal, after the gap audit.</span></p>
     </div>
   </section>
 
@@ -1087,19 +1100,19 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
   <section class="sect notes" id="notes">
     <div class="wrap notes__grid">
       <div class="notes__copy reveal">
-        <h2 class="index"><span class="i18n" data-zh="06 / 实验室笔记" data-ar="06 / ملاحظات المختبر">06 / Lab notes</span></h2>
-        <p class="big"><span class="i18n" data-zh="每两周，一条锋利的观察。" data-ar="ملاحظة واحدة حادة، كل أسبوعين.">One sharp observation, every fortnight.</span></p>
+        <h2 class="index"><span class="i18n" data-zh="06 / 实验室笔记">06 / Lab notes</span></h2>
+        <p class="big"><span class="i18n" data-zh="每两周，一条锋利的观察。">One sharp observation, every fortnight.</span></p>
         <article class="note">
-          <span class="tag"><span class="i18n" data-zh="实验笔记 014" data-ar="ملاحظة المختبر 014">Lab note 014</span></span>
-          <p class="note__text"><span class="i18n" data-zh="多数品牌重塑败在菜单上，而不是标志上。去检验人们每天都会碰到的那一个接触点。" data-ar="أكثر إعادة بناء العلامات تفشل عند قائمة الطعام، لا عند الشعار. اختبر نقطة التواصل التي يستخدمها الناس كل يوم.">Most rebrands fail at the menu, not the logo. Test the touchpoint people use every day.</span></p>
-          <p class="note__hash"><span class="i18n" data-zh="#想象经得起检验" data-ar="#الخيال_مختبَر">#ImaginationTested</span></p>
+          <span class="tag"><span class="i18n" data-zh="实验笔记 014">Lab note 014</span></span>
+          <p class="note__text"><span class="i18n" data-zh="多数品牌重塑败在菜单上，而不是标志上。去检验人们每天都会碰到的那一个接触点。">Most rebrands fail at the menu, not the logo. Test the touchpoint people use every day.</span></p>
+          <p class="note__hash"><span class="i18n" data-zh="#想象经得起检验">#ImaginationTested</span></p>
         </article>
-        <a class="link" href="#contact"><span class="i18n" data-zh="用邮箱订阅笔记" data-ar="استلم الملاحظات بالبريد">Get the notes by email</span></a>
+        <a class="link" href="#contact"><span class="i18n" data-zh="用邮箱订阅笔记">Get the notes by email</span></a>
       </div>
 
       <div class="vote reveal" id="vote">
-        <span class="tag"><span class="i18n" data-zh="投票：路径 07" data-ar="صوّت للمسار 07">Vote the route 07</span></span>
-        <p class="vote__q"><span class="i18n" data-zh="哪一个让人觉得可信？" data-ar="أيّهما يوحي بالثقة؟">Which one signals trust?</span></p>
+        <span class="tag"><span class="i18n" data-zh="投票：路径 07">Vote the route 07</span></span>
+        <p class="vote__q"><span class="i18n" data-zh="哪一个让人觉得可信？">Which one signals trust?</span></p>
         <div class="vote__opts">
           <button class="vote__opt" type="button" data-route="A">
             <span class="vote__spec" data-weave="ROUTE-A" aria-hidden="true"></span>
@@ -1112,7 +1125,7 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
             <span class="vote__bar" aria-hidden="true"></span>
           </button>
         </div>
-        <p class="vote__cap" id="voteCap"><span class="i18n" data-zh="在投票里选一个，7 天后公布结果。" data-ar="صوّت في الاستطلاع. النتيجة بعد 7 أيام.">Vote in the poll. Result in 7 days.</span></p>
+        <p class="vote__cap" id="voteCap"><span class="i18n" data-zh="在投票里选一个，7 天后公布结果。">Vote in the poll. Result in 7 days.</span></p>
       </div>
     </div>
   </section>
@@ -1121,19 +1134,19 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
   <section class="sect about" id="about">
     <div class="wrap about__grid">
       <div class="about__copy reveal">
-        <h2 class="index"><span class="i18n" data-zh="07 / 关于" data-ar="07 / من نحن">07 / About</span></h2>
-        <p class="about__line"><span class="i18n" data-zh="我们先量，" data-ar="نقيس">We measure</span><br><span class="i18n" data-zh="再动手。" data-ar="قبل أي شيء.">it first.</span></p>
-        <p class="body"><span class="i18n" data-zh="GLEN 是一家品牌实验室。我们先搭出系统，再把它放到真实买家面前打分。品味是一个假设。去检验它。" data-ar="GLEN مختبر علامات. نبني النظام، ثم نضعه أمام مشترين حقيقيين ونقيّمه. الذوق فرضية. اختبرها.">GLEN is a brand lab. We build the system, then put it in front of real buyers and score it. Taste is a hypothesis. Test it.</span></p>
+        <h2 class="index"><span class="i18n" data-zh="07 / 关于">07 / About</span></h2>
+        <p class="about__line"><span class="i18n" data-zh="我们先量，">We measure</span><br><span class="i18n" data-zh="再动手。">it first.</span></p>
+        <p class="body"><span class="i18n" data-zh="GLEN 是一家品牌实验室。我们先搭出系统，再把它放到真实买家面前打分。品味是一个假设。去检验它。">GLEN is a brand lab. We build the system, then put it in front of real buyers and score it. Taste is a hypothesis. Test it.</span></p>
         <div class="stamp" aria-label="Tested">
           <svg class="stamp__node" aria-hidden="true"><use href="#node"/></svg>
-          <span class="stamp__word"><span class="i18n" data-zh="已验证" data-ar="مُختبَر">Tested</span></span>
-          <span class="stamp__date"><span class="i18n" data-zh="2026 年 11 月 6 日" data-ar="6 نوفمبر 2026">06 Nov 2026</span></span>
+          <span class="stamp__word"><span class="i18n" data-zh="已验证">Tested</span></span>
+          <span class="stamp__date"><span class="i18n" data-zh="2026 年 11 月 6 日">06 Nov 2026</span></span>
         </div>
       </div>
       <figure class="weave reveal">
-        <figcaption class="weave__cap"><span><span class="i18n" data-zh="项目纹理" data-ar="نسيج المشروع">Project weave</span></span><span>PRJ-044</span></figcaption>
+        <figcaption class="weave__cap"><span><span class="i18n" data-zh="项目纹理">Project weave</span></span><span>PRJ-044</span></figcaption>
         <div class="weave__art" data-weave="PRJ-044"></div>
-        <p class="weave__note"><span class="i18n" data-zh="每个项目都会由编号生成一种图案。每个字符变成五行：一横代表 1，一个方块代表 0。没有两个项目共用同一种图案。" data-ar="كل مشروع يحصل على نمط يُولَّد من رمزه. كل حرف يصبح خمسة صفوف: شريط للواحد ومربّع للصفر. لا مشروعان يتشاركان النمط نفسه.">Every project gets a pattern generated from its code. Each character becomes five rows: a bar for 1, a block for 0. No two projects share one.</span></p>
+        <p class="weave__note"><span class="i18n" data-zh="每个项目都会由编号生成一种图案。每个字符变成五行：一横代表 1，一个方块代表 0。没有两个项目共用同一种图案。">Every project gets a pattern generated from its code. Each character becomes five rows: a bar for 1, a block for 0. No two projects share one.</span></p>
       </figure>
     </div>
   </section>
@@ -1142,38 +1155,38 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
   <section class="sect audit" id="contact">
     <div class="wrap audit__grid">
       <div class="audit__copy reveal">
-        <h2 class="index"><span class="i18n" data-zh="08 / 联系" data-ar="08 / تواصل">08 / Contact</span></h2>
-        <p class="big"><span class="i18n" data-zh="预约一次差距诊断。" data-ar="احجز تدقيق فجوة.">Book a gap audit.</span></p>
-        <p class="body"><span class="i18n" data-zh="告诉我们你要发布什么，想说服谁。我们带着量好的差距回来，也带着补上它需要的东西。" data-ar="أخبرنا بما ستطلقه، ولمن تحاول أن تُقنع. نعود إليك بالفجوة مقيسة، وبما يلزم لإغلاقها.">Tell us what you are launching and who you are trying to convince. We come back with the gap, measured, and what it would take to close it.</span></p>
+        <h2 class="index"><span class="i18n" data-zh="08 / 联系">08 / Contact</span></h2>
+        <p class="big"><span class="i18n" data-zh="预约一次差距诊断。">Book a gap audit.</span></p>
+        <p class="body"><span class="i18n" data-zh="告诉我们你要发布什么，想说服谁。我们带着量好的差距回来，也带着补上它需要的东西。">Tell us what you are launching and who you are trying to convince. We come back with the gap, measured, and what it would take to close it.</span></p>
         <ul class="audit__list">
-          <li><span class="i18n" data-zh="一次通话，四十分钟。" data-ar="مكالمة واحدة، أربعون دقيقة.">One call, forty minutes.</span></li>
-          <li><span class="i18n" data-zh="一份写下来的差距解读。" data-ar="قراءة مكتوبة للفجوة.">A written read of the gap.</span></li>
-          <li><span class="i18n" data-zh="没有幻灯片，没有推销。" data-ar="بلا عرض تقديمي، وبلا بيع.">No deck, no pitch.</span></li>
+          <li><span class="i18n" data-zh="一次通话，四十分钟。">One call, forty minutes.</span></li>
+          <li><span class="i18n" data-zh="一份写下来的差距解读。">A written read of the gap.</span></li>
+          <li><span class="i18n" data-zh="没有幻灯片，没有推销。">No deck, no pitch.</span></li>
         </ul>
       </div>
 
       <form class="form reveal" id="auditForm" novalidate data-endpoint="">
         <div class="field">
-          <label class="field__label" for="email"><span class="i18n" data-zh="工作邮箱" data-ar="بريد العمل">Work email</span></label>
+          <label class="field__label" for="email"><span class="i18n" data-zh="工作邮箱">Work email</span></label>
           <input class="field__input" id="email" name="email" type="email" inputmode="email"
                  placeholder="name@company.com" autocomplete="email" aria-describedby="emailErr">
-          <p class="field__err" id="emailErr" hidden><span class="field__glyph" aria-hidden="true"></span><span id="emailErrText"><span class="i18n" data-zh="补上域名，例如 .com" data-ar="أضف النطاق، مثل .com">Add the domain, e.g. .com</span></span></p>
+          <p class="field__err" id="emailErr" hidden><span class="field__glyph" aria-hidden="true"></span><span id="emailErrText"><span class="i18n" data-zh="补上域名，例如 .com">Add the domain, e.g. .com</span></span></p>
         </div>
 
         <div class="field">
-          <label class="field__label" for="brief"><span class="i18n" data-zh="你要发布什么？" data-ar="ما الذي ستطلقه؟">What are you launching?</span></label>
+          <label class="field__label" for="brief"><span class="i18n" data-zh="你要发布什么？">What are you launching?</span></label>
           <textarea class="field__input field__input--area" id="brief" name="brief" rows="4"
-                    placeholder="A rebrand, a product, a market entry." data-ar-ph="تغيير علامة، منتج، أو دخول سوق جديد." data-zh-ph="一次品牌重塑、一款产品，或一次进入新市场。"></textarea>
+                    placeholder="A rebrand, a product, a market entry." data-zh-ph="一次品牌重塑、一款产品，或一次进入新市场。"></textarea>
         </div>
 
-        <button class="btn btn--pri form__submit" type="submit"><span class="i18n" data-zh="预约差距诊断" data-ar="احجز تدقيق الفجوة">Book a gap audit</span></button>
-        <p class="form__fine"><span class="i18n" data-zh="我们在两个工作日内回复。" data-ar="نرد خلال يومَي عمل.">We reply within two working days.</span></p>
+        <button class="btn btn--pri form__submit" type="submit"><span class="i18n" data-zh="预约差距诊断">Book a gap audit</span></button>
+        <p class="form__fine"><span class="i18n" data-zh="我们在两个工作日内回复。">We reply within two working days.</span></p>
 
         <div class="form__done" id="formDone" hidden>
           <svg class="form__node" aria-hidden="true"><use href="#node"/></svg>
-          <p class="form__done-h"><span class="i18n" data-zh="已收到你的请求。" data-ar="تم تسجيل الطلب.">Request noted.</span></p>
-          <p class="form__done-p"><span class="i18n" data-zh="我们会在两个工作日内回复，并约好通话时间。" data-ar="سنعود إليك خلال يومَي عمل بموعد للمكالمة.">We will come back within two working days with a time for the call.</span></p>
-          <p class="form__demo"><span class="i18n" data-zh="演示版本 — 未连接后端。" data-ar="نسخة تجريبية — لا يوجد نظام متصل.">Demo build — no endpoint connected.</span></p>
+          <p class="form__done-h"><span class="i18n" data-zh="已收到你的请求。">Request noted.</span></p>
+          <p class="form__done-p"><span class="i18n" data-zh="我们会在两个工作日内回复，并约好通话时间。">We will come back within two working days with a time for the call.</span></p>
+          <p class="form__demo"><span class="i18n" data-zh="演示版本 — 未连接后端。">Demo build — no endpoint connected.</span></p>
         </div>
       </form>
     </div>
@@ -1185,20 +1198,20 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
 <footer class="foot">
   <div class="zip" aria-hidden="true"><span class="zip__signal"></span></div>
   <div class="wrap foot__in">
-    <p class="foot__line"><span class="i18n" data-zh="没有叫 Glen 的人。" data-ar="لا أحد اسمه جلين.">There is no Glen.</span></p>
-    <nav class="foot__nav" aria-label="Footer" data-ar-aria="تذييل الصفحة" data-zh-aria="页脚">
-      <a href="#method"><span class="i18n" data-zh="方法" data-ar="المنهج">Method</span></a>
-      <a href="#work"><span class="i18n" data-zh="作品" data-ar="أعمالنا">Work</span></a>
-      <a href="#offers"><span class="i18n" data-zh="方案" data-ar="العروض">Offers</span></a>
-      <a href="#notes"><span class="i18n" data-zh="实验室笔记" data-ar="ملاحظات المختبر">Lab notes</span></a>
-      <a href="#about"><span class="i18n" data-zh="关于" data-ar="من نحن">About</span></a>
-      <a href="#contact"><span class="i18n" data-zh="联系" data-ar="تواصل">Contact</span></a>
+    <p class="foot__line"><span class="i18n" data-zh="没有叫 Glen 的人。">There is no Glen.</span></p>
+    <nav class="foot__nav" aria-label="Footer" data-zh-aria="页脚">
+      <a href="#method"><span class="i18n" data-zh="方法">Method</span></a>
+      <a href="#work"><span class="i18n" data-zh="作品">Work</span></a>
+      <a href="#offers"><span class="i18n" data-zh="方案">Offers</span></a>
+      <a href="#notes"><span class="i18n" data-zh="实验室笔记">Lab notes</span></a>
+      <a href="#about"><span class="i18n" data-zh="关于">About</span></a>
+      <a href="#contact"><span class="i18n" data-zh="联系">Contact</span></a>
     </nav>
     <svg class="foot__mark" aria-hidden="true"><use href="#mark"/></svg>
   </div>
   <div class="wrap foot__base">
-    <span><span class="i18n" data-zh="GLEN — 品牌实验室 · glen.lab" data-ar="GLEN — مختبر العلامات · glen.lab">GLEN — The brand lab · glen.lab</span></span>
-    <span><span class="i18n" data-zh="想象，经得起检验。" data-ar="الخيال، بعد الاختبار.">Imagination, tested.</span></span>
+    <span><span class="i18n" data-zh="GLEN — 品牌实验室 · glen.lab">GLEN — The brand lab · glen.lab</span></span>
+    <span><span class="i18n" data-zh="想象，经得起检验。">Imagination, tested.</span></span>
   </div>
 </footer>
 
@@ -1369,26 +1382,40 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
 })();
 
 </script>
+<script>
+(function(){
+  var secs=[].slice.call(document.querySelectorAll('.sect'));
+  function showAll(){ secs.forEach(function(s){ s.classList.add('is-in'); }); }
+  try{
+    if(!document.documentElement.classList.contains('js-reveal')||!secs.length) return;
+    if(!('IntersectionObserver' in window)){ showAll(); return; }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -10% 0px', threshold:0.05});
+    secs.forEach(function(s){ io.observe(s); });
+    setTimeout(showAll, 2500);
+  }catch(err){ showAll(); }
+})();
+</script>
+
 
 <script>
 (function(){
   var root=document.documentElement, group=document.getElementById('lang');
   if(!group) return;
   var btns=[].slice.call(group.querySelectorAll('button'));
-  var nodes=[].slice.call(document.querySelectorAll('[data-ar]'));
+  var nodes=[].slice.call(document.querySelectorAll('[data-zh]'));
   nodes.forEach(function(el){ el.setAttribute('data-en', el.innerHTML); });
-  var phNodes=[].slice.call(document.querySelectorAll('[data-ar-ph]'));
+  var phNodes=[].slice.call(document.querySelectorAll('[data-zh-ph]'));
   phNodes.forEach(function(el){ el.setAttribute('data-en-ph', el.getAttribute('placeholder')||''); });
-  var ariaNodes=[].slice.call(document.querySelectorAll('[data-ar-aria]'));
+  var ariaNodes=[].slice.call(document.querySelectorAll('[data-zh-aria]'));
   ariaNodes.forEach(function(el){ el.setAttribute('data-en-aria', el.getAttribute('aria-label')||''); });
   var meta=document.querySelector('meta[name="description"]');
-  var titles={en:document.title, ar:root.getAttribute('data-title-ar')||document.title, zh:root.getAttribute('data-title-zh')||document.title};
-  var descs={en:meta?meta.getAttribute('content'):'', ar:root.getAttribute('data-desc-ar'), zh:root.getAttribute('data-desc-zh')};
+  var titles={en:document.title, zh:root.getAttribute('data-title-zh')||document.title};
+  var descs={en:meta?meta.getAttribute('content'):'', zh:root.getAttribute('data-desc-zh')};
   var progCap=document.getElementById('progStep');
-  var LANG={ar:'ar', en:'en', zh:'zh-Hans'};
   var STEP={
     en:function(n){return 'step '+n+' of 4';},
-    ar:function(n){return 'الخطوة '+n+' من 4';},
     zh:function(n){return '第 '+n+' 步，共 4 步';}
   };
   function current(){ var b=group.querySelector('button.is-on'); return b?b.getAttribute('data-set'):'en'; }
@@ -1403,17 +1430,18 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
     new MutationObserver(function(){ fixProg(current()); }).observe(progCap,{childList:true,characterData:true,subtree:true});
   }
   function set(l){
-    root.lang=LANG[l]||'en';
-    root.dir=(l==='ar')?'rtl':'ltr';
+    if(l!=='zh') l='en';
+    root.lang = l==='zh' ? 'zh-Hans' : 'en';
+    root.dir='ltr';
     root.setAttribute('data-lang',l);
     nodes.forEach(function(el){
-      el.innerHTML = l==='ar'? el.getAttribute('data-ar') : (l==='zh'? el.getAttribute('data-zh') : el.getAttribute('data-en'));
+      el.innerHTML = l==='zh' ? el.getAttribute('data-zh') : el.getAttribute('data-en');
     });
     phNodes.forEach(function(el){
-      el.setAttribute('placeholder', l==='ar'?el.getAttribute('data-ar-ph'):(l==='zh'?el.getAttribute('data-zh-ph'):el.getAttribute('data-en-ph')));
+      el.setAttribute('placeholder', l==='zh' ? el.getAttribute('data-zh-ph') : el.getAttribute('data-en-ph'));
     });
     ariaNodes.forEach(function(el){
-      el.setAttribute('aria-label', l==='ar'?el.getAttribute('data-ar-aria'):(l==='zh'?el.getAttribute('data-zh-aria'):el.getAttribute('data-en-aria')));
+      el.setAttribute('aria-label', l==='zh' ? el.getAttribute('data-zh-aria') : el.getAttribute('data-en-aria'));
     });
     btns.forEach(function(b){
       var on=b.getAttribute('data-set')===l;
@@ -1427,7 +1455,7 @@ html[dir="rtl"] .prog__step b{align-self:flex-start}
   }
   btns.forEach(function(b){ b.addEventListener('click', function(){ set(b.getAttribute('data-set')); }); });
   var saved=null; try{ saved=localStorage.getItem('glen-lang'); }catch(e){}
-  set(saved==='ar'||saved==='zh'?saved:'en');
+  set(saved==='zh'?'zh':'en');
 })();
 </script>
 </body>
